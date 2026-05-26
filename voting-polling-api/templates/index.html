@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Voting Polling API</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Voting / Polling API</h1>
+
+            <p>
+                Vote for your favorite programming language.
+            </p>
+
+            <form action="/vote" method="POST">
+
+                {% for language in poll_data.keys() %}
+
+                <div class="option">
+
+                    <input
+                        type="radio"
+                        name="language"
+                        value="{{ language }}"
+                        required
+                    >
+
+                    <label>{{ language }}</label>
+
+                </div>
+
+                {% endfor %}
+
+                <button type="submit">
+                    Submit Vote
+                </button>
+
+            </form>
+
+            <div class="results">
+
+                <h2>Live Results</h2>
+
+                {% for language, votes in poll_data.items() %}
+
+                <div class="result-item">
+
+                    <span>{{ language }}</span>
+
+                    <strong>{{ votes }} Votes</strong>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

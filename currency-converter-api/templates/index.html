@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Currency Converter API</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Currency Converter API</h1>
+
+            <p>
+                Convert currencies using real-time exchange rates.
+            </p>
+
+            <form action="/convert" method="POST">
+
+                <input
+                    type="number"
+                    step="0.01"
+                    name="amount"
+                    placeholder="Enter Amount"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="from_currency"
+                    placeholder="From Currency (USD)"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="to_currency"
+                    placeholder="To Currency (INR)"
+                    required
+                >
+
+                <button type="submit">
+                    Convert Currency
+                </button>
+
+            </form>
+
+            {% if result %}
+
+            <div class="result">
+
+                <h2>Conversion Result</h2>
+
+                <p>
+                    {{ amount }}
+                    {{ from_currency }}
+
+                    =
+
+                    <strong>
+                        {{ result }}
+                        {{ to_currency }}
+                    </strong>
+                </p>
+
+            </div>
+
+            {% endif %}
+
+            {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

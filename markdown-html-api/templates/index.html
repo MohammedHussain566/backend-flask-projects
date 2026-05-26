@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Markdown to HTML API</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Markdown to HTML Converter</h1>
+
+            <p>
+                Convert Markdown text into HTML instantly.
+            </p>
+
+            <form action="/convert" method="POST">
+
+                <textarea
+                    name="markdown_text"
+                    placeholder="Enter Markdown text..."
+                    required
+                >{{ markdown_text if markdown_text else '' }}</textarea>
+
+                <button type="submit">
+                    Convert to HTML
+                </button>
+
+            </form>
+
+            {% if html_output %}
+
+            <div class="output">
+
+                <h2>HTML Output</h2>
+
+                <div class="html-box">
+                    {{ html_output | safe }}
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

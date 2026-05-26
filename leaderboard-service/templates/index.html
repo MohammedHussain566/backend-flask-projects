@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Leaderboard Service</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Leaderboard Service</h1>
+
+            <p>
+                Add player scores and display rankings dynamically.
+            </p>
+
+            <!-- Form -->
+
+            <form action="/add" method="POST">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Player Name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    name="score"
+                    placeholder="Player Score"
+                    required
+                >
+
+                <button type="submit">
+                    Add Score
+                </button>
+
+            </form>
+
+            <!-- Leaderboard -->
+
+            <div class="leaderboard">
+
+                <h2>Leaderboard Rankings</h2>
+
+                {% for player in players %}
+
+                <div class="player">
+
+                    <div>
+
+                        <strong>
+                            #{{ loop.index }}
+                        </strong>
+
+                        {{ player.name }}
+
+                    </div>
+
+                    <span>
+                        {{ player.score }} pts
+                    </span>
+
+                </div>
+
+                {% else %}
+
+                <p>No scores added yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload Endpoint</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>File Upload Endpoint</h1>
+
+            <p>
+                Upload a .txt file and count total words instantly.
+            </p>
+
+            <form
+                action="/upload"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <input
+                    type="file"
+                    name="file"
+                    accept=".txt"
+                    required
+                >
+
+                <button type="submit">
+                    Upload File
+                </button>
+
+            </form>
+
+            {% if word_count %}
+
+            <div class="result">
+
+                <h2>Result</h2>
+
+                <p>
+                    File Name:
+                    <strong>{{ filename }}</strong>
+                </p>
+
+                <p>
+                    Total Words:
+                    <strong>{{ word_count }}</strong>
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

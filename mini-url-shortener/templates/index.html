@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Mini URL Shortener</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Mini URL Shortener</h1>
+
+            <p>
+                Convert long URLs into short shareable links.
+            </p>
+
+            <!-- Form -->
+
+            <form action="/shorten" method="POST">
+
+                <input
+                    type="url"
+                    name="original_url"
+                    placeholder="Enter Long URL"
+                    required
+                >
+
+                <button type="submit">
+                    Generate Short URL
+                </button>
+
+            </form>
+
+            <!-- Result -->
+
+            {% if short_url %}
+
+            <div class="result">
+
+                <h2>Short URL</h2>
+
+                <a
+                    href="{{ short_url }}"
+                    target="_blank"
+                >
+                    {{ short_url }}
+                </a>
+
+            </div>
+
+            {% endif %}
+
+            <!-- URL History -->
+
+            <div class="history">
+
+                <h2>URL History</h2>
+
+                {% for code, url in url_mapping.items() %}
+
+                <div class="url-item">
+
+                    <div class="long-url">
+                        {{ url }}
+                    </div>
+
+                    <div class="short-link">
+
+                        <a
+                            href="/{{ code }}"
+                            target="_blank"
+                        >
+                            {{ request.host_url }}{{ code }}
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <p>No URLs shortened yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
